@@ -6,7 +6,8 @@
 //   type       "app" (application) ou "m4l" (device Max for Live)
 //   tagline    une phrase
 //   description paragraphe(s)
-//   features   liste de points
+//   features   liste de points (les essentiels)
+//   details    sections repliables « En savoir plus » [{ title, items: [...] }] (optionnel)
 //   requires   prérequis (texte court)
 //   version    version actuelle, ou null
 //   download   URL du fichier ou de la page de release ; null = « Bientôt disponible »
