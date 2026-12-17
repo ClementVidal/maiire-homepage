@@ -1,5 +1,8 @@
 {
+  "redirects": [
+    { "source": "/outils/:id", "destination": "/tools/:id", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/outils/:id", "destination": "/tool.html" }
+    { "source": "/tools/:id", "destination": "/tool.html" }
   ]
 }

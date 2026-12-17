@@ -2,6 +2,8 @@
 
 Site statique (HTML, CSS, JS, sans build) qui présente MAIIRE et propose ses outils en téléchargement.
 
+Le site est en anglais : tout le texte visible (dans `data.js` et les fichiers HTML/JS) doit rester en anglais.
+
 ## Modifier le contenu
 
 Tout le contenu éditable est dans `data.js` :
@@ -15,7 +17,7 @@ Pour un device Max for Live, dépose le fichier `.amxd` (ou un `.zip`) dans `dow
 
 ## Pages outil
 
-Chaque outil a sa page : `/outils/<id>` (par ex. `/outils/lc3-mapper`). Elle est générée par `tool.html` + `tool.js` à partir de `data.js` ; la réécriture d'URL est dans `vercel.json`. Ajouter un outil dans `data.js` crée aussi sa page.
+Chaque outil a sa page : `/tools/<id>` (par ex. `/tools/lc3-mapper`). Elle est générée par `tool.html` + `tool.js` à partir de `data.js` ; la réécriture d'URL est dans `vercel.json`. Ajouter un outil dans `data.js` crée aussi sa page.
 
 ## Aperçu local
 
@@ -27,4 +29,4 @@ En local, la réécriture de `vercel.json` ne s'applique pas : ouvre `tool.html?
 
 ## Déploiement
 
-Le site est déployé sur Vercel (projet `maiire-homepage`) : chaque push sur la branche de production le met à jour. Aucune commande de build. Sur un autre hébergeur, il faudra reproduire la réécriture `/outils/:id` → `/tool.html`.
+Le site est déployé sur Vercel (projet `maiire-homepage`) : chaque push sur la branche de production le met à jour. Aucune commande de build. Sur un autre hébergeur, il faudra reproduire la réécriture `/tools/:id` → `/tool.html`.

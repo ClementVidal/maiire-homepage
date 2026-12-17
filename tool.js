@@ -1,4 +1,4 @@
-// Page dédiée d'un outil : /outils/<id> (réécrit vers tool.html par vercel.json).
+// Page dédiée d'un outil : /tools/<id> (réécrit vers tool.html par vercel.json).
 // En local, tool.html?id=<id> fonctionne aussi.
 (function () {
   const data = window.MAIIRE;
@@ -6,19 +6,19 @@
   const root = document.getElementById("page");
 
   const params = new URLSearchParams(location.search);
-  const match = location.pathname.match(/^\/outils\/([^/]+)\/?$/);
+  const match = location.pathname.match(/^\/(?:tools|outils)\/([^/]+)\/?$/);
   const id = params.get("id") || (match && decodeURIComponent(match[1]));
   const t = data.tools.find((x) => x.id === id);
 
   window.UI.setYear();
 
   if (!t) {
-    document.title = "Outil introuvable — MAIIRE";
+    document.title = "Tool not found — MAIIRE";
     const s = el("section", "product__hero");
-    s.append(el("h1", "product__title", "Outil introuvable"));
-    s.append(el("p", "product__tagline", "Cette page n'existe pas ou plus."));
-    const back = el("a", "btn btn--primary", "Voir tous les outils");
-    back.href = "/#outils";
+    s.append(el("h1", "product__title", "Tool not found"));
+    s.append(el("p", "product__tagline", "This page does not exist."));
+    const back = el("a", "btn btn--primary", "See all tools");
+    back.href = "/#tools";
     s.append(back);
     root.append(s);
     return;
@@ -33,9 +33,9 @@
   hero.append(el("div", "hero__glow"));
 
   const crumb = el("nav", "crumb");
-  crumb.setAttribute("aria-label", "Fil d'Ariane");
-  const crumbLink = el("a", null, "Outils");
-  crumbLink.href = "/#outils";
+  crumb.setAttribute("aria-label", "Breadcrumb");
+  const crumbLink = el("a", null, "Tools");
+  crumbLink.href = "/#tools";
   crumb.append(crumbLink, el("span", null, " / "), el("span", null, t.name));
   hero.append(crumb);
 
@@ -54,7 +54,7 @@
 
   if (t.requires) {
     const req = el("p", "product__req");
-    req.append(el("strong", null, "Requis · "), document.createTextNode(t.requires));
+    req.append(el("strong", null, "Requires · "), document.createTextNode(t.requires));
     hero.append(req);
   }
   root.append(hero);
@@ -62,7 +62,7 @@
   // Fonctionnalités
   if (t.features && t.features.length) {
     const s = el("section", "section");
-    s.append(el("h2", null, "En bref"));
+    s.append(el("h2", null, "At a glance"));
     s.append(list(t.features, "product__features"));
     root.append(s);
   }
@@ -70,7 +70,7 @@
   // Détails
   if (t.details && t.details.length) {
     const s = el("section", "section");
-    s.append(el("h2", null, "En détail"));
+    s.append(el("h2", null, "In detail"));
     const grid = el("div", "product__grid");
     t.details.forEach((d) => {
       const card = el("article", "panel");
@@ -94,7 +94,7 @@
 
   // Téléchargement (rappel en bas de page)
   const cta = el("section", "section section--contact");
-  cta.append(el("h2", null, t.download ? "Télécharger " + t.name : t.name + " arrive bientôt"));
+  cta.append(el("h2", null, t.download ? "Download " + t.name : t.name + " is coming soon"));
   if (t.requires) cta.append(el("p", null, t.requires));
   const ctaBtn = downloadButton(t);
   ctaBtn.classList.add("cta-btn");
@@ -105,7 +105,7 @@
   const others = data.tools.filter((x) => x.id !== t.id);
   if (others.length) {
     const s = el("section", "section");
-    s.append(el("h2", null, "Autres outils"));
+    s.append(el("h2", null, "Other tools"));
     const grid = el("div", "product__others");
     others.forEach((o) => {
       const a = el("a", "other");

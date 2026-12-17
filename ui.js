@@ -1,6 +1,6 @@
 // Fonctions partagées entre l'accueil (main.js) et les pages outil (tool.js).
 window.UI = (function () {
-  const TYPE_LABEL = { app: "Application", m4l: "Max for Live" };
+  const TYPE_LABEL = { app: "App", m4l: "Max for Live" };
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -11,13 +11,13 @@ window.UI = (function () {
 
   const external = (a) => { a.target = "_blank"; a.rel = "noopener"; return a; };
 
-  const toolUrl = (t) => "/outils/" + t.id;
+  const toolUrl = (t) => "/tools/" + t.id;
 
   const tag = (t) => el("span", "tag tag--" + t.type, TYPE_LABEL[t.type] || t.type);
 
   const downloadButton = (t) => {
-    if (!t.download) return el("span", "btn btn--disabled", "Bientôt disponible");
-    const a = el("a", "btn btn--primary", "Télécharger");
+    if (!t.download) return el("span", "btn btn--disabled", "Coming soon");
+    const a = el("a", "btn btn--primary", "Download");
     // Un chemin local (« downloads/x.zip ») est résolu depuis la racine du site,
     // pour fonctionner aussi depuis les pages /outils/<id>.
     a.href = /^(https?:|\/)/.test(t.download) ? t.download : "/" + t.download;

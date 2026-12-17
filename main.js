@@ -3,7 +3,7 @@
   const { el, external, toolUrl, tag, downloadButton } = window.UI;
 
   // Outils : une carte résumée par outil, qui mène à sa page
-  const toolsRoot = document.getElementById("tools");
+  const toolsRoot = document.getElementById("tool-list");
   data.tools.forEach((t) => {
     const card = el("article", "tool");
     card.id = t.id;
@@ -24,7 +24,7 @@
     if (t.requires) card.append(el("p", "tool__req", t.requires));
 
     const actions = el("div", "tool__actions");
-    const more = el("a", "btn btn--ghost", "Voir la page →");
+    const more = el("a", "btn btn--ghost", "View page →");
     more.href = toolUrl(t);
     actions.append(downloadButton(t), more);
     card.append(actions);
@@ -53,7 +53,7 @@
   (data.videos || []).forEach((v) => {
     const b = el("button", "video");
     b.type = "button";
-    b.setAttribute("aria-label", "Lire « " + v.title + " »");
+    b.setAttribute("aria-label", "Play “" + v.title + "”");
     const img = el("img");
     img.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg";
     img.alt = ""; img.loading = "lazy";
