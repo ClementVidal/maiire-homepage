@@ -76,9 +76,30 @@
   });
 
   const musicRoot = document.getElementById("music-links");
+  const SVG = "http://www.w3.org/2000/svg";
   data.music.forEach((m) => {
-    const a = external(el("a", "music__link", m.label + " ↗"));
+    const a = external(el("a", "music__link"));
     a.href = m.url;
+    a.setAttribute("aria-label", m.label + (m.handle ? " — " + m.handle : ""));
+    const icon = el("span", "music__icon");
+    const def = (window.ICONS || {})[m.icon];
+    if (def) {
+      const svg = document.createElementNS(SVG, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS(SVG, "path");
+      path.setAttribute("d", def.path);
+      if (def.evenodd) path.setAttribute("fill-rule", "evenodd");
+      svg.append(path);
+      icon.append(svg);
+      a.style.setProperty("--brand", def.color);
+    } else {
+      icon.textContent = m.label.charAt(0);
+    }
+    const text = el("span", "music__text");
+    text.append(el("span", "music__name", m.label));
+    if (m.handle) text.append(el("span", "music__handle", m.handle));
+    a.append(icon, text, el("span", "music__arrow", "↗"));
     musicRoot.append(a);
   });
 

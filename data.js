@@ -23,14 +23,15 @@
 window.MAIIRE = {
   contactEmail: "", // ex. "contact@maiire.com" ; vide = bouton masqué
 
-  // Liens vers les plateformes (affichés sous les vidéos)
+  // Liens vers les plateformes (affichés sous les vidéos).
+  // icon = clé de icons.js ; handle = texte sous le nom.
   music: [
-    { label: "YouTube", url: "https://www.youtube.com/@Maiire-Music" },
-    { label: "Spotify", url: "https://open.spotify.com/artist/5bszt2vZ9TVSBvQHU7RYFr" },
-    { label: "SoundCloud", url: "https://soundcloud.com/maiire" },
-    { label: "TikTok", url: "https://www.tiktok.com/@maiire_music" },
-    { label: "LANDR", url: "https://network.landr.com/users/maiire" },
-    // { label: "Instagram", url: "https://..." },
+    { label: "YouTube", icon: "youtube", handle: "@Maiire-Music", url: "https://www.youtube.com/@Maiire-Music" },
+    { label: "Spotify", icon: "spotify", handle: "MAIIRE", url: "https://open.spotify.com/artist/5bszt2vZ9TVSBvQHU7RYFr" },
+    { label: "SoundCloud", icon: "soundcloud", handle: "maiire", url: "https://soundcloud.com/maiire" },
+    { label: "TikTok", icon: "tiktok", handle: "@maiire_music", url: "https://www.tiktok.com/@maiire_music" },
+    { label: "LANDR", icon: "landr", handle: "Network profile", url: "https://network.landr.com/users/maiire" },
+    // { label: "Instagram", icon: "instagram", handle: "@...", url: "https://..." },
   ],
 
   // Vidéos YouTube affichées dans « Music » (la plus récente en premier).
