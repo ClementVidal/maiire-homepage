@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAIIRE — musique & outils</title>
+  <meta name="description" content="MAIIRE, artiste musical. Musique, et outils pour Ableton Live et Push à télécharger : Push Synchronizer, devices Max for Live.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" href="#top">MAIIRE</a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="#musique">Musique</a>
+      <a href="#outils">Outils</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <p class="hero__kicker">Artiste musical · Outils pour Ableton</p>
+      <h1 class="hero__title">MAIIRE</h1>
+      <p class="hero__lead">
+        Je compose de la musique électronique et je développe les outils dont j'ai besoin
+        pour jouer et produire. Ils sont libres de téléchargement.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#outils">Télécharger les outils</a>
+        <a class="btn btn--ghost" href="#musique">Écouter</a>
+      </div>
+    </section>
+
+    <section id="musique" class="section">
+      <div class="section__head">
+        <h2>Musique</h2>
+        <p>Les sorties et les lives de MAIIRE.</p>
+      </div>
+      <div class="music" id="music-links"></div>
+    </section>
+
+    <section id="outils" class="section">
+      <div class="section__head">
+        <h2>Outils</h2>
+        <p>Applications et devices Max for Live pour Ableton Live et Push.</p>
+      </div>
+      <div class="filters" role="tablist" aria-label="Filtrer les outils">
+        <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">Tout</button>
+        <button class="filter" data-filter="app" role="tab" aria-selected="false">Applications</button>
+        <button class="filter" data-filter="m4l" role="tab" aria-selected="false">Max for Live</button>
+      </div>
+      <div class="tools" id="tools"></div>
+    </section>
+
+    <section id="contact" class="section section--contact">
+      <h2>Contact</h2>
+      <p>Une question sur un outil, un bug, une collaboration ?</p>
+      <a class="btn btn--primary" id="contact-link" href="#">Écrire à MAIIRE</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> MAIIRE</span>
+    <span>Les outils sont fournis tels quels, sans garantie.</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
