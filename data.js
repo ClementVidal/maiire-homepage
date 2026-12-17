@@ -135,7 +135,7 @@ window.MAIIRE = {
       ],
       requires: "Ableton Live 12.4 · Max 9.1.4 · Novation Launch Control 3 (optional)",
       version: null,
-      download: null,
+      download: "https://github.com/ClementVidal/max-for-live-devices/releases/download/lc3-mapper-latest/LC3-Mapper.zip",
       links: [],
     },
   ],
