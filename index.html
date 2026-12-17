@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MAIIRE — musique & outils</title>
   <meta name="description" content="MAIIRE, artiste musical. Musique, et outils pour Ableton Live et Push à télécharger : Push Synchronizer, devices Max for Live.">
+  <meta property="og:title" content="MAIIRE">
+  <meta property="og:description" content="Musique jouée sur Push 3 en Standalone, et outils pour Ableton Live à télécharger.">
+  <meta property="og:image" content="/assets/og.jpg">
+  <meta name="theme-color" content="#04121b">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -20,24 +25,29 @@
 
   <main id="top">
     <section class="hero">
-      <div class="hero__glow" aria-hidden="true"></div>
-      <p class="hero__kicker">Artiste musical · Outils pour Ableton</p>
-      <h1 class="hero__title">MAIIRE</h1>
-      <p class="hero__lead">
-        Je compose de la musique électronique et je développe les outils dont j'ai besoin
-        pour jouer et produire. Ils sont libres de téléchargement.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="#outils">Télécharger les outils</a>
-        <a class="btn btn--ghost" href="#musique">Écouter</a>
+      <h1 class="sr-only">MAIIRE</h1>
+      <div class="hero__media">
+        <img src="/assets/banner.jpg" srcset="/assets/banner-960.jpg 960w, /assets/banner.jpg 1920w"
+             sizes="100vw" alt="MAIIRE" width="1920" height="1080">
+      </div>
+      <div class="hero__content">
+        <p class="hero__lead">
+          Je fais de la musique sur mon Push 3 en Standalone, pour le plaisir et pour les émotions.
+          Et je développe les outils qui vont avec, libres de téléchargement.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#musique">Écouter</a>
+          <a class="btn btn--ghost" href="#outils">Les outils</a>
+        </div>
       </div>
     </section>
 
     <section id="musique" class="section">
       <div class="section__head">
         <h2>Musique</h2>
-        <p>Les sorties et les lives de MAIIRE.</p>
+        <p>Des sessions jouées en live sur Push 3, en Standalone.</p>
       </div>
+      <div class="videos" id="videos"></div>
       <div class="music" id="music-links"></div>
     </section>
 

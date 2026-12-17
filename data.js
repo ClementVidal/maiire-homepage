@@ -17,11 +17,21 @@
 window.MAIIRE = {
   contactEmail: "", // ex. "contact@maiire.com" ; vide = bouton masqué
 
+  // Liens vers les plateformes (affichés sous les vidéos)
   music: [
+    { label: "YouTube", url: "https://www.youtube.com/@Maiire-Music" },
     // { label: "Bandcamp", url: "https://..." },
     // { label: "Spotify", url: "https://..." },
-    // { label: "SoundCloud", url: "https://..." },
     // { label: "Instagram", url: "https://..." },
+  ],
+
+  // Vidéos YouTube affichées dans « Musique » (la plus récente en premier).
+  // id = ce qui suit « watch?v= » dans l'adresse de la vidéo.
+  videos: [
+    { id: "uahl5lalGAw", title: "Lichen" },
+    { id: "Y07UB3ZcLWk", title: "Frêne" },
+    { id: "Pekyv5l8XHc", title: "Contour" },
+    { id: "KGjKX2vvr4w", title: "Écorce" },
   ],
 
   tools: [

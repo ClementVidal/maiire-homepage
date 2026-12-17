@@ -7,7 +7,8 @@ Site statique (HTML, CSS, JS, sans build) qui présente MAIIRE et propose ses ou
 Tout le contenu éditable est dans `data.js` :
 
 - `tools` : les outils (Push Synchronizer, devices Max for Live…). Pour en ajouter un, copie un bloc et change ses champs.
-- `music` : les liens vers les plateformes (Bandcamp, Spotify…).
+- `music` : les liens vers les plateformes (YouTube, Bandcamp, Spotify…).
+- `videos` : les vidéos YouTube de la section Musique (`id` = ce qui suit `watch?v=`).
 - `contactEmail` : l'adresse du bouton Contact (vide = bouton masqué).
 
 Pour un device Max for Live, dépose le fichier `.amxd` (ou un `.zip`) dans `downloads/` et mets `download: "downloads/nom-du-fichier.zip"`. Tu peux aussi pointer vers une release GitHub.

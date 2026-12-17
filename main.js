@@ -47,17 +47,36 @@
     })
   );
 
-  // Musique
-  const musicRoot = document.getElementById("music-links");
-  if (data.music.length) {
-    data.music.forEach((m) => {
-      const a = external(el("a", "music__link", m.label));
-      a.href = m.url;
-      musicRoot.append(a);
+  // Musique : vidéos (la vignette se change en lecteur au clic, rien n'est
+  // chargé depuis YouTube avant)
+  const videosRoot = document.getElementById("videos");
+  (data.videos || []).forEach((v) => {
+    const b = el("button", "video");
+    b.type = "button";
+    b.setAttribute("aria-label", "Lire « " + v.title + " »");
+    const img = el("img");
+    img.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg";
+    img.alt = ""; img.loading = "lazy";
+    b.append(img, el("span", "video__play"), el("span", "video__title", v.title));
+    b.addEventListener("click", () => {
+      const f = el("iframe", "video__frame");
+      f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1&rel=0";
+      f.title = v.title;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      const wrap = el("div", "video video--playing");
+      wrap.append(f);
+      b.replaceWith(wrap);
     });
-  } else {
-    musicRoot.append(el("p", "muted", "Les premières sorties arrivent bientôt."));
-  }
+    videosRoot.append(b);
+  });
+
+  const musicRoot = document.getElementById("music-links");
+  data.music.forEach((m) => {
+    const a = external(el("a", "music__link", m.label + " ↗"));
+    a.href = m.url;
+    musicRoot.append(a);
+  });
 
   // Contact
   const contact = document.getElementById("contact-link");
