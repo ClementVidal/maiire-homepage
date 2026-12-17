@@ -55,7 +55,11 @@
     b.type = "button";
     b.setAttribute("aria-label", "Play “" + v.title + "”");
     const img = el("img");
-    img.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg";
+    // hq720 = 1280×720 sans bandes noires (hqdefault était flou et en 4:3)
+    const thumb = "https://i.ytimg.com/vi/" + v.id + "/";
+    img.src = thumb + "hq720.jpg";
+    img.srcset = thumb + "mqdefault.jpg 320w, " + thumb + "hq720.jpg 1280w";
+    img.sizes = "(min-width: 1100px) 300px, (min-width: 560px) 45vw, 90vw";
     img.alt = ""; img.loading = "lazy";
     b.append(img, el("span", "video__play"), el("span", "video__title", v.title));
     b.addEventListener("click", () => {
