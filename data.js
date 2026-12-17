@@ -29,6 +29,7 @@ window.MAIIRE = {
     { label: "Spotify", url: "https://open.spotify.com/artist/5bszt2vZ9TVSBvQHU7RYFr" },
     { label: "SoundCloud", url: "https://soundcloud.com/maiire" },
     { label: "TikTok", url: "https://www.tiktok.com/@maiire_music" },
+    { label: "LANDR", url: "https://network.landr.com/users/maiire" },
     // { label: "Instagram", url: "https://..." },
   ],
 
