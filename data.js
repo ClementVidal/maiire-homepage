@@ -16,7 +16,9 @@
 //   changelog  URL d'un JSON de versions (optionnel), au format de
 //              https://www.push-synchronizer.com/changelog.json :
 //              [{ version, date, summary, sections: [{ kind?, entries: [...] }] }]
-//              (kind : Added, Changed, Fixed, Removed ; markdown permis : `code`, **gras**, [lien](https://…))
+//              (kind : Added, Changed, Fixed, Removed ; markdown permis : `code`, **gras**, [lien](https://…)),
+//              ou d'un CHANGELOG.md de device Max for Live (URL finissant par .md :
+//              `- **<version>** (date): résumé`, détails en sous-liste indentée de 2 espaces)
 
 window.MAIIRE = {
   contactEmail: "", // ex. "contact@maiire.com" ; vide = bouton masqué
