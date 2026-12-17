@@ -7,7 +7,7 @@
 //   tagline    une phrase
 //   description paragraphe(s)
 //   features   liste de points (les essentiels)
-//   details    sections repliables « En savoir plus » [{ title, items: [...] }] (optionnel)
+//   details    sections repliables « En savoir plus » [{ title, items: [...] }] (optionnel)
 //   requires   prérequis (texte court)
 //   version    version actuelle, ou null
 //   download   URL du fichier ou de la page de release ; null = « Bientôt disponible »
@@ -85,11 +85,45 @@ window.MAIIRE = {
       id: "lc3-mapper",
       name: "LC3 Mapper",
       type: "m4l",
-      tagline: "Assigne les contrôles du Launch Control XL 3 aux paramètres de ton set Live.",
+      tagline: "Jusqu'à 16 knobs, chacun pilote jusqu'à 4 paramètres de Live à la fois.",
       description:
-        "Un device Max for Live pour mapper le Novation Launch Control XL 3 dans Ableton Live.",
-      features: [],
-      requires: "Ableton Live Suite (ou Max for Live) · Novation Launch Control XL 3",
+        "Un device Max for Live (Audio Effect) qui regroupe les paramètres de ton set sous 2, 4, 8 ou 16 knobs. Chaque knob pilote jusqu'à 4 cibles (paramètre de device, macro de rack, volume, pan, send), chacune avec sa propre plage Min / Max. Le son traverse le device sans changement : il se pose sur n'importe quelle piste. Il fonctionne seul, et prend tout son sens avec un Novation Launch Control 3.",
+      features: [
+        "Mapping en deux clics : bouton Map, puis clic sur un paramètre dans Live",
+        "Plage Min / Max par cible (Min > Max inverse le sens)",
+        "8 presets de valeurs, rappelables depuis le device, le LC3 ou en MIDI",
+        "Tout est sauvé avec le Set : cibles, plages, noms, couleurs, presets",
+        "Knobs exposés comme paramètres Live, pour l'automation et Push",
+      ],
+      details: [
+        {
+          title: "Dans Live",
+          items: [
+            "Un knob sans nom prend celui de sa première cible (« Feedback (Echo) »)",
+            "Noms et couleurs personnalisables, avec la palette de Live",
+            "Knobs 1 à 16 rangés en banks pour Push",
+          ],
+        },
+        {
+          title: "Avec le Launch Control 3",
+          items: [
+            "Encodeurs = knobs, LEDs aux couleurs des knobs",
+            "Écrans avec le nom et la vraie valeur du paramètre (1.20 kHz, -6.0 dB)",
+            "8 boutons = presets (Shift + bouton pour enregistrer)",
+            "4 banques : chaque LC3 Mapper choisit la sienne. Track < > passe d'un LC3 Mapper à l'autre dans la banque, Page Up / Down d'une banque à l'autre",
+            "Mode édition (Shift + Page Down) : mapper des paramètres, régler les plages et la couleur sans toucher la souris",
+            "Shift + Page Up : montre dans Live le LC3 Mapper en cours",
+          ],
+        },
+        {
+          title: "Dans le téléchargement",
+          items: [
+            "Un seul fichier .amxd à glisser dans Live",
+            "Un manuel PDF (en anglais)",
+          ],
+        },
+      ],
+      requires: "Ableton Live 12.4 · Max 9.1.4 · Novation Launch Control 3 (optionnel)",
       version: null,
       download: null,
       links: [],
