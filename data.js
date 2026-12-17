@@ -26,8 +26,9 @@ window.MAIIRE = {
   // Liens vers les plateformes (affichés sous les vidéos)
   music: [
     { label: "YouTube", url: "https://www.youtube.com/@Maiire-Music" },
-    // { label: "Bandcamp", url: "https://..." },
-    // { label: "Spotify", url: "https://..." },
+    { label: "Spotify", url: "https://open.spotify.com/artist/5bszt2vZ9TVSBvQHU7RYFr" },
+    { label: "SoundCloud", url: "https://soundcloud.com/maiire" },
+    { label: "TikTok", url: "https://www.tiktok.com/@maiire_music" },
     // { label: "Instagram", url: "https://..." },
   ],
 
