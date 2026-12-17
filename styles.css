@@ -126,6 +126,10 @@ a { color: inherit; }
 .tool__desc { margin: 12px 0 0; color: var(--muted); }
 .tool__features { margin: 16px 0 0; padding-left: 20px; color: var(--muted); }
 .tool__features li::marker { color: var(--accent); }
+.tool__details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.tool__details summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); }
+.tool__details h4 { margin: 16px 0 4px; font-size: 14px; }
+.tool__details ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
 .tool__req { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
 .tool__req::before { content: "Requis · "; color: var(--text); }
 .tool__note {

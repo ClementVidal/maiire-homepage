@@ -31,6 +31,18 @@
       card.append(ul);
     }
 
+    if (t.details && t.details.length) {
+      const det = el("details", "tool__details");
+      det.append(el("summary", null, "En savoir plus"));
+      t.details.forEach((d) => {
+        det.append(el("h4", null, d.title));
+        const ul = el("ul");
+        d.items.forEach((i) => ul.append(el("li", null, i)));
+        det.append(ul);
+      });
+      card.append(det);
+    }
+
     if (t.requires) card.append(el("p", "tool__req", t.requires));
 
     if (t.note) {

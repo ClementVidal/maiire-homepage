@@ -9,7 +9,7 @@
 //   features   liste de points
 //   requires   prérequis (texte court)
 //   version    version actuelle, ou null
-//   download   URL du fichier ou de la page de release ; null = « Bientôt disponible »
+//   download   URL du fichier ou de la page de release ; null = « Bientôt disponible »
 //   note       remarque d'installation (optionnelle, HTML autorisé)
 //   links      liens secondaires [{ label, url }]
 
@@ -28,21 +28,55 @@ window.MAIIRE = {
       id: "push-synchronizer",
       name: "Push Synchronizer",
       type: "app",
-      tagline: "Synchronise tes projets Ableton entre ton ordinateur et Push 3 en mode Standalone.",
+      tagline: "Synchronise ton contenu Ableton Live entre ton Mac et un Push 3 en mode Standalone.",
       description:
-        "Une application macOS qui synchronise les projets Ableton Live, la User Library et les Factory Packs entre ton ordinateur et un Ableton Push 3 en mode Standalone, via SSH.",
+        "Une app macOS qui garde tes projets, ta User Library et tes packs alignés entre le Mac et le Push 3, par le réseau local, sans copier les fichiers à la main.",
       features: [
-        "Projets Live synchronisés dans les deux sens",
-        "User Library et Factory Packs",
-        "Connexion SSH directe au Push 3",
+        "Chaque projet classé : synchronisé, désynchronisé (avec le côté le plus récent), seulement sur le Mac ou seulement sur le Push",
+        "Synchronisation guidée, dans le sens choisi, qui ne supprime jamais un sample enregistré sur le Push",
+        "Dépendances d'un set : samples, presets et packs manquants repérés et copiés",
+        "User Library comparée et copiée dans les deux sens",
+        "Packs comparés, avec la liste de ceux à installer sur le Push",
       ],
-      requires: "macOS · Ableton Push 3 (Standalone)",
+      details: [
+        {
+          title: "Projets",
+          items: [
+            "Pour chaque projet : statut, sets, fichiers pas encore des deux côtés",
+            "Pour chaque set : statut du .als et des fichiers qu'il référence",
+            "Pages Samples, Backup et Readme",
+          ],
+        },
+        {
+          title: "Synchronisation",
+          items: [
+            "Le bouton « Sync… » ouvre un assistant qui copie Mac → Push par défaut, ou dans l'autre sens",
+            "Il peut d'abord supprimer les vieux backups et les samples inutilisés",
+            "Les transferts passent par rsync en SSH",
+          ],
+        },
+        {
+          title: "Connexion",
+          items: [
+            "Au premier lancement, un assistant génère une clé SSH à coller dans push.local/ssh",
+            "L'app se connecte une seule fois en root pour autoriser la clé, puis tout passe par l'utilisateur « ableton »",
+          ],
+        },
+        {
+          title: "Et aussi",
+          items: [
+            "Renommage et suppression des deux côtés",
+            "Projets favoris et tags",
+            "Infos sur le Push (température…)",
+            "Mises à jour automatiques",
+          ],
+        },
+      ],
+      requires: "macOS · Ableton Push 3 en mode Standalone, sur le même réseau",
       version: "0.4.0",
       download: "https://github.com/ClementVidal/push-synchronizer-release/releases/latest",
-      note:
-        "L'application n'est pas signée par Apple. Après l'avoir copiée dans Applications, autorise-la dans le Terminal :<code>sudo xattr -rd com.apple.quarantine \"/Applications/Push Synchronizer.app\"</code>",
       links: [
-        { label: "Site du projet", url: "https://push-synchronizer-website.vercel.app/" },
+        { label: "push-synchronizer.com", url: "https://push-synchronizer.com" },
         { label: "Toutes les versions", url: "https://github.com/ClementVidal/push-synchronizer-release/releases" },
       ],
     },
