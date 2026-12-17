@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/outils/:id", "destination": "/tool.html" }
+  ]
+}

@@ -12,11 +12,17 @@ Tout le contenu éditable est dans `data.js` :
 
 Pour un device Max for Live, dépose le fichier `.amxd` (ou un `.zip`) dans `downloads/` et mets `download: "downloads/nom-du-fichier.zip"`. Tu peux aussi pointer vers une release GitHub.
 
+## Pages outil
+
+Chaque outil a sa page : `/outils/<id>` (par ex. `/outils/lc3-mapper`). Elle est générée par `tool.html` + `tool.js` à partir de `data.js` ; la réécriture d'URL est dans `vercel.json`. Ajouter un outil dans `data.js` crée aussi sa page.
+
 ## Aperçu local
 
 ```bash
 python3 -m http.server 8000
 ```
+
+En local, la réécriture de `vercel.json` ne s'applique pas : ouvre `tool.html?id=lc3-mapper`.
 
 ## Déploiement
 
