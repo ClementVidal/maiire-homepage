@@ -26,4 +26,4 @@ En local, la réécriture de `vercel.json` ne s'applique pas : ouvre `tool.html?
 
 ## Déploiement
 
-Le dossier peut être déployé tel quel sur Vercel, Netlify ou GitHub Pages (aucune commande de build).
+Le site est déployé sur Vercel (projet `maiire-homepage`) : chaque push sur la branche de production le met à jour. Aucune commande de build. Sur un autre hébergeur, il faudra reproduire la réécriture `/outils/:id` → `/tool.html`.

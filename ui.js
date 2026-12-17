@@ -18,7 +18,9 @@ window.UI = (function () {
   const downloadButton = (t) => {
     if (!t.download) return el("span", "btn btn--disabled", "Bientôt disponible");
     const a = el("a", "btn btn--primary", "Télécharger");
-    a.href = t.download;
+    // Un chemin local (« downloads/x.zip ») est résolu depuis la racine du site,
+    // pour fonctionner aussi depuis les pages /outils/<id>.
+    a.href = /^(https?:|\/)/.test(t.download) ? t.download : "/" + t.download;
     if (/^https?:/.test(t.download)) external(a);
     else a.setAttribute("download", "");
     return a;
