@@ -13,6 +13,10 @@
 //   download   URL du fichier ou de la page de release ; null = « Bientôt disponible »
 //   note       remarque d'installation (optionnelle, HTML autorisé)
 //   links      liens secondaires [{ label, url }]
+//   changelog  URL d'un JSON de versions (optionnel), au format de
+//              https://www.push-synchronizer.com/changelog.json :
+//              [{ version, date, summary, sections: [{ kind?, entries: [...] }] }]
+//              (kind : Added, Changed, Fixed, Removed ; markdown permis : `code`, **gras**, [lien](https://…))
 
 window.MAIIRE = {
   contactEmail: "", // ex. "contact@maiire.com" ; vide = bouton masqué
@@ -90,6 +94,8 @@ window.MAIIRE = {
         { label: "push-synchronizer.com", url: "https://push-synchronizer.com" },
         { label: "All releases", url: "https://github.com/ClementVidal/push-synchronizer-release/releases" },
       ],
+      // Lu en direct sur le site de Push Synchronizer : toujours à jour.
+      changelog: "https://www.push-synchronizer.com/changelog.json",
     },
     {
       id: "lc3-mapper",
@@ -134,9 +140,13 @@ window.MAIIRE = {
         },
       ],
       requires: "Ableton Live 12.4 · Max 9.1.4 · Novation Launch Control 3 (optional)",
-      version: null,
+      version: "2.2",
       download: "https://github.com/ClementVidal/max-for-live-devices/releases/download/lc3-mapper-latest/LC3-Mapper.zip",
-      links: [],
+      links: [
+        { label: "All releases", url: "https://github.com/ClementVidal/max-for-live-devices/releases" },
+      ],
+      // Traduction anglaise de lc3-mapper/CHANGELOG.md (dépôt max-for-live-devices).
+      changelog: "/changelogs/lc3-mapper.json",
     },
   ],
 };

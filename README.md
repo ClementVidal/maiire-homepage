@@ -19,6 +19,13 @@ Pour un device Max for Live, dépose le fichier `.amxd` (ou un `.zip`) dans `dow
 
 Chaque outil a sa page : `/tools/<id>` (par ex. `/tools/lc3-mapper`). Elle est générée par `tool.html` + `tool.js` à partir de `data.js` ; la réécriture d'URL est dans `vercel.json`. Ajouter un outil dans `data.js` crée aussi sa page.
 
+## Changelogs
+
+Chaque page outil affiche le changelog donné par le champ `changelog` de `data.js` :
+
+- **Push Synchronizer** : lu en direct sur https://www.push-synchronizer.com/changelog.json (généré depuis `CHANGELOG.md` du dépôt `push-synchronizer`). Rien à faire : une nouvelle version y apparaît toute seule.
+- **LC3 Mapper** : `changelogs/lc3-mapper.json`, traduction anglaise de `lc3-mapper/CHANGELOG.md` (dépôt `max-for-live-devices`, écrit en français). À mettre à jour à chaque nouvelle version, avec le champ `version` de `data.js`.
+
 ## Aperçu local
 
 ```bash

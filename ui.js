@@ -39,10 +39,27 @@ window.UI = (function () {
     return ul;
   };
 
+  // Markdown minimal des changelogs : `code`, **gras**, [lien](https://…).
+  // Construit des nœuds DOM (pas d'innerHTML) : le texte vient d'un autre site.
+  const inline = (text) => {
+    const frag = document.createDocumentFragment();
+    const re = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) frag.append(text.slice(last, m.index));
+      if (m[1] !== undefined) frag.append(el("code", null, m[1]));
+      else if (m[2] !== undefined) frag.append(el("strong", null, m[2]));
+      else { const a = external(el("a", null, m[3])); a.href = m[4]; frag.append(a); }
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) frag.append(text.slice(last));
+    return frag;
+  };
+
   const setYear = () => {
     const y = document.getElementById("year");
     if (y) y.textContent = new Date().getFullYear();
   };
 
-  return { TYPE_LABEL, el, external, toolUrl, tag, downloadButton, linkList, list, setYear };
+  return { TYPE_LABEL, el, external, toolUrl, tag, downloadButton, linkList, list, inline, setYear };
 })();

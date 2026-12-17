@@ -2,7 +2,7 @@
 // En local, tool.html?id=<id> fonctionne aussi.
 (function () {
   const data = window.MAIIRE;
-  const { el, toolUrl, tag, downloadButton, linkList, list, TYPE_LABEL } = window.UI;
+  const { el, toolUrl, tag, downloadButton, linkList, list, inline, TYPE_LABEL } = window.UI;
   const root = document.getElementById("page");
 
   const params = new URLSearchParams(location.search);
@@ -41,7 +41,9 @@
 
   const meta = el("div", "product__meta");
   meta.append(tag(t));
-  if (t.version) meta.append(el("span", "tool__version", "v" + t.version));
+  const versionEl = el("span", "tool__version", t.version ? "v" + t.version : "");
+  versionEl.hidden = !t.version;
+  meta.append(versionEl);
   hero.append(meta);
 
   hero.append(el("h1", "product__title", t.name));
@@ -92,6 +94,18 @@
     root.append(s);
   }
 
+  // Changelog : chargé à part, la page s'affiche sans l'attendre
+  if (t.changelog) {
+    const s = el("section", "section changelog");
+    s.id = "changelog";
+    s.append(el("h2", null, "Changelog"));
+    const body = el("div", "changelog__list");
+    body.append(el("p", "muted", "Loading…"));
+    s.append(body);
+    root.append(s);
+    loadChangelog(t.changelog, body, versionEl);
+  }
+
   // Téléchargement (rappel en bas de page)
   const cta = el("section", "section section--contact");
   cta.append(el("h2", null, t.download ? "Download " + t.name : t.name + " is coming soon"));
@@ -117,5 +131,61 @@
     });
     s.append(grid);
     root.append(s);
+  }
+
+  function loadChangelog(url, body, versionEl) {
+    const SHOWN = 3;
+    fetch(url)
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((releases) => {
+        body.textContent = "";
+        if (!Array.isArray(releases) || !releases.length) throw new Error("empty");
+        // La version affichée en haut suit la dernière du changelog
+        versionEl.textContent = "v" + releases[0].version;
+        versionEl.hidden = false;
+        releases.forEach((r, i) => {
+          const item = el("article", "release");
+          if (i >= SHOWN) item.hidden = true;
+          const head = el("header", "release__head");
+          head.append(el("span", "release__version", r.version));
+          if (r.date) {
+            const time = el("time", "release__date", formatDate(r.date));
+            time.dateTime = r.date;
+            head.append(time);
+          }
+          if (i === 0) head.append(el("span", "release__latest", "Latest"));
+          item.append(head);
+          if (r.summary) {
+            const p = el("p", "release__summary");
+            p.append(inline(r.summary));
+            item.append(p);
+          }
+          (r.sections || []).forEach((sec) => {
+            if (sec.kind) item.append(el("h4", "release__kind release__kind--" + sec.kind.toLowerCase(), sec.kind));
+            const ul = el("ul", "release__entries");
+            sec.entries.forEach((e) => { const li = el("li"); li.append(inline(e)); ul.append(li); });
+            item.append(ul);
+          });
+          body.append(item);
+        });
+        if (releases.length > SHOWN) {
+          const more = el("button", "btn btn--ghost changelog__more", "Show all " + releases.length + " versions");
+          more.type = "button";
+          more.addEventListener("click", () => {
+            body.querySelectorAll(".release[hidden]").forEach((x) => { x.hidden = false; });
+            more.remove();
+          });
+          body.append(more);
+        }
+      })
+      .catch(() => {
+        body.textContent = "";
+        body.append(el("p", "muted", "The changelog could not be loaded."));
+      });
+  }
+
+  function formatDate(iso) {
+    const d = new Date(iso + "T12:00:00");
+    return isNaN(d) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   }
 })();

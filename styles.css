@@ -92,6 +92,7 @@ img { display: block; max-width: 100%; }
   font-family: var(--display); font-weight: 600; font-size: 13px;
   letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
   border: 1px solid transparent; cursor: pointer;
+  background: transparent; color: inherit;
   transition: transform 0.15s, background 0.15s, border-color 0.15s, box-shadow 0.2s;
 }
 .btn:hover { transform: translateY(-1px); }
@@ -318,3 +319,41 @@ img { display: block; max-width: 100%; }
   .nav__logo { letter-spacing: 0.4em; font-size: 17px; }
   .nav__links a:first-child { display: none; }
 }
+
+/* Changelog */
+.changelog__list { max-width: 860px; }
+.release { position: relative; padding: 0 0 36px 28px; border-left: 1px solid var(--line); }
+.release::before {
+  content: ""; position: absolute; left: -5px; top: 9px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--accent);
+}
+.release:first-child::before { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.release__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; }
+.release__version {
+  font-family: var(--display); font-weight: 400; font-size: 24px; letter-spacing: 0.08em; color: var(--text);
+}
+.release__date { color: var(--muted); font-size: 14px; }
+.release__latest {
+  font-family: var(--display); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 4px 9px 2px; border-radius: 999px; background: rgba(143, 220, 247, 0.12); color: var(--accent);
+}
+.release__summary { margin: 8px 0 0; }
+.release__kind {
+  margin: 16px 0 6px; font-family: var(--display); font-weight: 400;
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+}
+.release__kind--added { color: #8fe3c4; }
+.release__kind--changed { color: var(--accent); }
+.release__kind--fixed { color: #f0c98a; }
+.release__kind--removed { color: #f0a3a3; }
+.release__entries { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+.release__kind + .release__entries { margin-top: 0; }
+.release__entries li + li { margin-top: 6px; }
+.release code, .release__summary code {
+  font: 0.88em var(--mono); padding: 1px 5px; border-radius: 5px;
+  background: var(--bg-3); color: var(--text);
+}
+.release strong { color: var(--text); font-weight: 600; }
+.release a { color: var(--accent); }
+.changelog__more { margin-top: 4px; }
