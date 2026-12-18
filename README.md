@@ -8,7 +8,8 @@ Le site est en anglais : tout le texte visible (dans `data.js` et les fichiers H
 
 Tout le contenu éditable est dans `data.js` :
 
-- `tools` : les outils (Push Synchronizer, devices Max for Live…). Pour en ajouter un, copie un bloc et change ses champs.
+- `devices` : les devices Max for Live, par nom de dossier du dépôt `max-for-live-devices` (`["lc3-mapper"]`). Tout le reste vient du `README.md` du device sur GitHub, lu en direct (voir « Devices Max for Live »). Pour un nouveau device, ajoute son dossier ici.
+- `tools` : les outils hors de ce dépôt (Push Synchronizer), décrits ici. Pour en ajouter un, copie un bloc et change ses champs.
 - `music` : les liens vers les plateformes (YouTube, Bandcamp, Spotify…).
 - `videos` : les vidéos YouTube de la section Musique (`id` = ce qui suit `watch?v=`).
 - `contactEmail` : l'adresse du bouton Contact (vide = bouton masqué).
@@ -17,7 +18,11 @@ Pour un device Max for Live, dépose le fichier `.amxd` (ou un `.zip`) dans `dow
 
 ## Pages outil
 
-Chaque outil a sa page : `/tools/<id>` (par ex. `/tools/lc3-mapper`). Elle est générée par `tool.html` + `tool.js` à partir de `data.js` ; la réécriture d'URL est dans `vercel.json`. Ajouter un outil dans `data.js` crée aussi sa page.
+Chaque outil a sa page : `/tools/<id>` (par ex. `/tools/lc3-mapper`). Elle est générée par `tool.html` + `tool.js` à partir de `data.js` et des README des devices ; la réécriture d'URL est dans `vercel.json`. Ajouter un outil dans `data.js` crée aussi sa page.
+
+## Devices Max for Live
+
+Le navigateur lit le `README.md` de chaque device sur `main` (https://raw.githubusercontent.com/ClementVidal/max-for-live-devices/main/<dossier>/README.md) et en tire la carte et la page : `# Nom`, `## Summary` (sous-titre), `## Description`, `## Details` (les `###` deviennent « How it works »), `## Requirements` (étiquettes ; `Optional:` en grisé) et `## Links` (`Download` = bouton principal, `Changelog` = changelog de la page, les autres en liens). Ces sections sont fixes et vérifiées par la CI du dépôt ; la lecture est la même que `.github/scripts/device_readme.py` (portée dans `ui.js`, `parseDeviceReadme`). Une modification du README poussée sur `main` apparaît sur le site sans redéployer.
 
 ## Changelogs
 

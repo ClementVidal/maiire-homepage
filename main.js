@@ -3,8 +3,11 @@
   const { el, external, toolUrl, tag, downloadButton } = window.UI;
 
   // Outils : une carte résumée par outil, qui mène à sa page
+  // (les devices Max for Live sont lus dans leur README sur GitHub : voir UI.loadTools)
   const toolsRoot = document.getElementById("tool-list");
-  data.tools.forEach((t) => {
+  window.UI.loadTools().then((tools) => tools.forEach(addTool));
+
+  function addTool(t) {
     const card = el("article", "tool");
     card.id = t.id;
     card.dataset.type = t.type;
@@ -23,6 +26,11 @@
     card.append(name);
 
     card.append(el("p", "tool__tagline", t.tagline));
+    if (t.description) {
+      const d = el("p", "tool__desc");
+      d.append(window.UI.inline(t.description));
+      card.append(d);
+    }
 
     // Dernière version, lue en direct dans le changelog : rien à mettre à jour à chaque release
     if (t.changelog) {
@@ -47,7 +55,8 @@
         latest.hidden = false;
       }).catch(() => {});
     }
-    if (t.requires) card.append(el("p", "tool__req", t.requires));
+    const reqs = window.UI.requirementTags(t);
+    if (reqs) card.append(reqs);
 
     const actions = el("div", "tool__actions");
     const more = el("a", "btn btn--ghost", "View page →");
@@ -56,7 +65,10 @@
     card.append(actions);
 
     toolsRoot.append(card);
-  });
+    // Un filtre déjà choisi s'applique aussi aux cartes arrivées après
+    const active = document.querySelector(".filter.is-active");
+    if (active && active.dataset.filter !== "all") card.hidden = t.type !== active.dataset.filter;
+  }
 
   // Filtres
   const filters = document.querySelectorAll(".filter");

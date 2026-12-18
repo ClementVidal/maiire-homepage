@@ -8,135 +8,150 @@
   const params = new URLSearchParams(location.search);
   const match = location.pathname.match(/^\/(?:tools|outils)\/([^/]+)\/?$/);
   const id = params.get("id") || (match && decodeURIComponent(match[1]));
-  const t = data.tools.find((x) => x.id === id);
-
   window.UI.setYear();
 
-  if (!t) {
-    document.title = "Tool not found — MAIIRE";
-    const s = el("section", "product__hero");
-    s.append(el("h1", "product__title", "Tool not found"));
-    s.append(el("p", "product__tagline", "This page does not exist."));
-    const back = el("a", "btn btn--primary", "See all tools");
-    back.href = "/#tools";
-    s.append(back);
-    root.append(s);
-    return;
-  }
+  // Les devices Max for Live sont lus dans leur README sur GitHub : la page attend la liste
+  const loading = el("p", "product__loading muted", "Loading…");
+  root.append(loading);
+  window.UI.loadTools().then((tools) => { loading.remove(); render(tools); });
 
-  document.title = t.name + " — MAIIRE";
-  const desc = document.querySelector('meta[name="description"]');
-  if (desc) desc.content = t.tagline;
+  function render(tools) {
+    const t = tools.find((x) => x.id === id);
 
-  // En-tête
-  const hero = el("section", "product__hero");
-  hero.append(el("div", "hero__glow"));
+    if (!t) {
+      document.title = "Tool not found — MAIIRE";
+      const s = el("section", "product__hero");
+      s.append(el("h1", "product__title", "Tool not found"));
+      s.append(el("p", "product__tagline", "This page does not exist."));
+      const back = el("a", "btn btn--primary", "See all tools");
+      back.href = "/#tools";
+      s.append(back);
+      root.append(s);
+      return;
+    }
 
-  const crumb = el("nav", "crumb");
-  crumb.setAttribute("aria-label", "Breadcrumb");
-  const crumbLink = el("a", null, "Tools");
-  crumbLink.href = "/#tools";
-  crumb.append(crumbLink, el("span", null, " / "), el("span", null, t.name));
-  hero.append(crumb);
+    document.title = t.name + " — MAIIRE";
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.content = t.tagline;
 
-  const meta = el("div", "product__meta");
-  meta.append(tag(t));
-  const versionEl = el("span", "tool__version", t.version ? "v" + t.version : "");
-  versionEl.hidden = !t.version;
-  meta.append(versionEl);
-  hero.append(meta);
+    // En-tête
+    const hero = el("section", "product__hero");
+    hero.append(el("div", "hero__glow"));
 
-  hero.append(el("h1", "product__title", t.name));
-  hero.append(el("p", "product__tagline", t.tagline));
-  if (t.description) hero.append(el("p", "product__desc", t.description));
+    const crumb = el("nav", "crumb");
+    crumb.setAttribute("aria-label", "Breadcrumb");
+    const crumbLink = el("a", null, "Tools");
+    crumbLink.href = "/#tools";
+    crumb.append(crumbLink, el("span", null, " / "), el("span", null, t.name));
+    hero.append(crumb);
 
-  const actions = el("div", "product__actions");
-  actions.append(downloadButton(t), ...linkList(t));
-  hero.append(actions);
+    const meta = el("div", "product__meta");
+    meta.append(tag(t));
+    const versionEl = el("span", "tool__version", t.version ? "v" + t.version : "");
+    versionEl.hidden = !t.version;
+    meta.append(versionEl);
+    hero.append(meta);
 
-  if (t.requires) {
-    const req = el("p", "product__req");
-    req.append(el("strong", null, "Requires · "), document.createTextNode(t.requires));
-    hero.append(req);
-  }
-  root.append(hero);
+    hero.append(el("h1", "product__title", t.name));
+    hero.append(el("p", "product__tagline", t.tagline));
+    if (t.description) {
+      const d = el("p", "product__desc");
+      d.append(inline(t.description));
+      hero.append(d);
+    }
 
-  // Fonctionnalités
-  if (t.features && t.features.length) {
-    const s = el("section", "section");
-    s.append(el("h2", null, "At a glance"));
-    s.append(list(t.features, "product__features"));
-    root.append(s);
-  }
+    const actions = el("div", "product__actions");
+    actions.append(downloadButton(t), ...linkList(t));
+    hero.append(actions);
 
-  // Détails
-  if (t.details && t.details.length) {
-    const s = el("section", "section");
-    s.append(el("h2", null, "In detail"));
-    const grid = el("div", "product__grid");
-    t.details.forEach((d) => {
-      const card = el("article", "panel");
-      card.append(el("h3", null, d.title));
-      card.append(list(d.items));
-      grid.append(card);
-    });
-    s.append(grid);
-    root.append(s);
-  }
+    const reqs = window.UI.requirementTags(t);
+    if (reqs) {
+      const req = el("div", "product__req");
+      req.append(el("strong", null, "Requires"), reqs);
+      hero.append(req);
+    }
+    root.append(hero);
 
-  // La page est construite ici : suivre l'ancre de l'adresse (ex. /tools/lc3-mapper#changelog)
-  if (location.hash) {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView();
-  }
+    // Fonctionnalités
+    if (t.features && t.features.length) {
+      const s = el("section", "section");
+      s.append(el("h2", null, "At a glance"));
+      s.append(list(t.features, "product__features"));
+      root.append(s);
+    }
 
-  // Installation
-  if (t.note) {
-    const s = el("section", "section");
-    s.append(el("h2", null, "Installation"));
-    const note = el("div", "tool__note");
-    note.innerHTML = t.note;
-    s.append(note);
-    root.append(s);
-  }
+    // Détails
+    if (t.details && t.details.length) {
+      const s = el("section", "section");
+      s.id = "how-it-works";
+      s.append(el("h2", null, "How it works"));
+      const grid = el("div", "product__grid");
+      t.details.forEach((d) => {
+        const card = el("article", "panel");
+        card.append(el("h3", null, d.title));
+        if (d.items) card.append(list(d.items));
+        if (d.text) { const p = el("p"); p.append(inline(d.text)); card.append(p); }
+        grid.append(card);
+      });
+      s.append(grid);
+      root.append(s);
+    }
 
-  // Changelog : chargé à part, la page s'affiche sans l'attendre
-  if (t.changelog) {
-    const s = el("section", "section changelog");
-    s.id = "changelog";
-    s.append(el("h2", null, "Changelog"));
-    const body = el("div", "changelog__list");
-    body.append(el("p", "muted", "Loading…"));
-    s.append(body);
-    root.append(s);
-    loadChangelog(t.changelog, body, versionEl);
-  }
+    // Installation
+    if (t.note) {
+      const s = el("section", "section");
+      s.append(el("h2", null, "Installation"));
+      const note = el("div", "tool__note");
+      note.innerHTML = t.note;
+      s.append(note);
+      root.append(s);
+    }
 
-  // Téléchargement (rappel en bas de page)
-  const cta = el("section", "section section--contact");
-  cta.append(el("h2", null, t.download ? "Download " + t.name : t.name + " is coming soon"));
-  if (t.requires) cta.append(el("p", null, t.requires));
-  const ctaBtn = downloadButton(t);
-  ctaBtn.classList.add("cta-btn");
-  cta.append(ctaBtn);
-  root.append(cta);
+    // Changelog : chargé à part, la page s'affiche sans l'attendre
+    if (t.changelog) {
+      const s = el("section", "section changelog");
+      s.id = "changelog";
+      s.append(el("h2", null, "Changelog"));
+      const body = el("div", "changelog__list");
+      body.append(el("p", "muted", "Loading…"));
+      s.append(body);
+      root.append(s);
+      loadChangelog(t.changelog, body, versionEl);
+    }
 
-  // Autres outils
-  const others = data.tools.filter((x) => x.id !== t.id);
-  if (others.length) {
-    const s = el("section", "section");
-    s.append(el("h2", null, "Other tools"));
-    const grid = el("div", "product__others");
-    others.forEach((o) => {
-      const a = el("a", "other");
-      a.href = toolUrl(o);
-      a.append(el("span", "other__type", TYPE_LABEL[o.type] || o.type));
-      a.append(el("strong", null, o.name));
-      a.append(el("span", "other__tagline", o.tagline));
-      grid.append(a);
-    });
-    s.append(grid);
-    root.append(s);
+    // Téléchargement (rappel en bas de page)
+    const cta = el("section", "section section--contact");
+    cta.append(el("h2", null, t.download ? "Download " + t.name : t.name + " is coming soon"));
+    const needed = window.UI.requirements(t).filter((r) => !r.optional).map((r) => r.text).join(" · ");
+    if (needed) { const p = el("p"); p.append(inline(needed)); cta.append(p); }
+    const ctaBtn = downloadButton(t);
+    ctaBtn.classList.add("cta-btn");
+    cta.append(ctaBtn);
+    root.append(cta);
+
+    // Autres outils
+    const others = tools.filter((x) => x.id !== t.id);
+    if (others.length) {
+      const s = el("section", "section");
+      s.append(el("h2", null, "Other tools"));
+      const grid = el("div", "product__others");
+      others.forEach((o) => {
+        const a = el("a", "other");
+        a.href = toolUrl(o);
+        a.append(el("span", "other__type", TYPE_LABEL[o.type] || o.type));
+        a.append(el("strong", null, o.name));
+        a.append(el("span", "other__tagline", o.tagline));
+        grid.append(a);
+      });
+      s.append(grid);
+      root.append(s);
+    }
+
+    // La page vient d'être construite : suivre l'ancre de l'adresse (ex. /tools/lc3-mapper#changelog)
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    }
   }
 
   function loadChangelog(url, body, versionEl) {

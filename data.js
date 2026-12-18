@@ -1,6 +1,6 @@
 // Contenu du site : modifie ce fichier pour ajouter un outil ou un lien.
 //
-// Outil :
+// Outil (les devices Max for Live, eux, sont lus dans leur README : voir `devices`) :
 //   id         identifiant unique (sert d'ancre : /#lc3-mapper)
 //   name       nom affiché
 //   type       "app" (application) ou "m4l" (device Max for Live)
@@ -46,6 +46,12 @@ window.MAIIRE = {
     { id: "KGjKX2vvr4w", title: "Écorce" },
   ],
 
+  // Devices Max for Live : un dossier du dépôt max-for-live-devices par device. Tout le reste
+  // (nom, textes, prérequis, liens, téléchargement, changelog) vient de son README.md sur
+  // GitHub, lu en direct : il suffit d'ajouter ici le dossier d'un nouveau device.
+  devices: ["lc3-mapper"],
+
+  // Outils hors de ce dépôt, décrits ici
   tools: [
     {
       id: "push-synchronizer",
@@ -95,7 +101,10 @@ window.MAIIRE = {
           ],
         },
       ],
-      requires: "macOS · Ableton Push 3 in Standalone mode, on the same network",
+      requirements: [
+        { text: "macOS" },
+        { text: "Ableton Push 3 in Standalone mode, on the same network" },
+      ],
       download: "https://github.com/ClementVidal/push-synchronizer-release/releases/latest",
       links: [
         { label: "push-synchronizer.com", url: "https://push-synchronizer.com" },
@@ -103,56 +112,6 @@ window.MAIIRE = {
       ],
       // Lu en direct sur le site de Push Synchronizer : toujours à jour.
       changelog: "https://www.push-synchronizer.com/changelog.json",
-    },
-    {
-      id: "lc3-mapper",
-      name: "LC3 Mapper",
-      type: "m4l",
-      tagline: "Up to 16 knobs, each controlling up to 4 Live parameters at once.",
-      description:
-        "A Max for Live device (Audio Effect) that gathers your set's parameters under 2, 4, 8 or 16 knobs. Each knob drives up to 4 targets (device parameter, rack macro, volume, pan, send), each with its own Min / Max range. Audio passes through unchanged, so it can sit on any track. It works on its own, and comes into its own with a Novation Launch Control 3.",
-      features: [
-        "Two-click mapping: press Map, then click a parameter in Live",
-        "Min / Max range per target (Min > Max inverts the direction)",
-        "8 knob-value presets, recalled from the device, the LC3 or via MIDI",
-        "Everything is saved with the Set: targets, ranges, names, colours, presets",
-        "Knobs exposed as Live parameters, for automation and Push",
-      ],
-      details: [
-        {
-          title: "In Live",
-          items: [
-            "An unnamed knob takes the name of its first target (“Feedback (Echo)”)",
-            "Custom names and colours, from Live's palette",
-            "Knobs 1 to 16 arranged in banks for Push",
-          ],
-        },
-        {
-          title: "With the Launch Control 3",
-          items: [
-            "Encoders = knobs, LEDs in the knobs' colours",
-            "Displays show the name and the real parameter value (1.20 kHz, -6.0 dB)",
-            "8 buttons = presets (Shift + button to store)",
-            "4 banks: each LC3 Mapper picks its own. Track < > moves between LC3 Mappers in the bank, Page Up / Down between banks",
-            "Edit mode (Shift + Page Down): map parameters, set ranges and colour without touching the mouse",
-            "Shift + Page Up: shows the current LC3 Mapper in Live",
-          ],
-        },
-        {
-          title: "In the download",
-          items: [
-            "A single .amxd file to drop into Live",
-            "A PDF manual",
-          ],
-        },
-      ],
-      requires: "Ableton Live 12.4 · Max 9.1.4 · Novation Launch Control 3 (optional)",
-      download: "https://github.com/ClementVidal/max-for-live-devices/releases/download/lc3-mapper-latest/LC3-Mapper.zip",
-      links: [
-        { label: "All releases", url: "https://github.com/ClementVidal/max-for-live-devices/releases" },
-      ],
-      // Lu en direct sur la branche main de max-for-live-devices : toujours à jour.
-      changelog: "https://raw.githubusercontent.com/ClementVidal/max-for-live-devices/main/lc3-mapper/CHANGELOG.md",
     },
   ],
 };
