@@ -56,10 +56,65 @@ window.UI = (function () {
     return frag;
   };
 
+  // CHANGELOG.md des devices Max for Live : une version par ligne `- **2.2** (date): résumé`,
+  // le résumé continue sur les lignes indentées de 2 espaces, les détails en sous-liste
+  // `  - ...` (suite indentée de 4 espaces). Rendu au même format que changelog.json.
+  const parseMarkdownChangelog = (text) => {
+    const releases = [];
+    let rel = null;
+    let entry = null;
+    text.split(/\r?\n/).forEach((line) => {
+      const head = line.match(/^- \*\*([^*]+)\*\*(?:\s*\(([^)]*)\))?\s*:?\s*(.*)$/);
+      if (head) {
+        rel = { version: head[1].trim(), date: head[2] || "", summary: head[3].trim(), sections: [] };
+        releases.push(rel);
+        entry = null;
+        return;
+      }
+      if (!rel) return;
+      if (!line.trim()) return;
+      if (!/^\s/.test(line)) { rel = null; return; }
+      const sub = line.match(/^ {2}- (.*)$/);
+      if (sub) {
+        if (!rel.sections.length) rel.sections.push({ entries: [] });
+        entry = rel.sections[0].entries.push(sub[1].trim()) - 1;
+      } else if (entry !== null && /^ {4}/.test(line)) {
+        const list = rel.sections[0].entries;
+        list[entry] += " " + line.trim();
+      } else {
+        rel.summary = (rel.summary + " " + line.trim()).trim();
+      }
+    });
+    return releases;
+  };
+
+  const formatDate = (iso) => {
+    const d = new Date(iso + "T12:00:00");
+    return isNaN(d) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  };
+
+  // Versions d'un outil, lues en direct (changelog.json ou CHANGELOG.md, voir data.js),
+  // la plus récente en premier. Une seule requête par URL et par page.
+  const cache = {};
+  const releases = (url) => {
+    if (!cache[url]) {
+      cache[url] = fetch(url, { cache: "no-cache" })
+        .then((r) => {
+          if (!r.ok) throw new Error(r.status);
+          return /\.md(\?|$)/.test(url) ? r.text().then(parseMarkdownChangelog) : r.json();
+        })
+        .then((list) => {
+          if (!Array.isArray(list) || !list.length) throw new Error("empty");
+          return list;
+        });
+    }
+    return cache[url];
+  };
+
   const setYear = () => {
     const y = document.getElementById("year");
     if (y) y.textContent = new Date().getFullYear();
   };
 
-  return { TYPE_LABEL, el, external, toolUrl, tag, downloadButton, linkList, list, inline, setYear };
+  return { TYPE_LABEL, el, external, toolUrl, tag, downloadButton, linkList, list, inline, releases, formatDate, setYear };
 })();
