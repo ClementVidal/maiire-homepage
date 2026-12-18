@@ -65,6 +65,7 @@ img { display: block; max-width: 100%; }
 .hero { position: relative; background: var(--bg); }
 .hero__media { position: relative; }
 .hero__media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.hero__mark { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; }
 .hero__media::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(to bottom, transparent 55%, var(--bg));
@@ -80,7 +81,7 @@ img { display: block; max-width: 100%; }
 @media (min-width: 800px) {
   .hero { height: min(56.25vw, calc(100vh - 62px)); min-height: 520px; overflow: hidden; }
   .hero__media { position: absolute; inset: 0; }
-  .hero__media img { height: 100%; aspect-ratio: auto; object-position: center 45%; }
+  .hero__media img { height: 100%; aspect-ratio: auto; object-position: center; }
   .hero__content { position: absolute; left: 0; right: 0; bottom: 7%; padding-bottom: 0; }
   .hero__lead { color: rgba(230, 240, 244, 0.82); }
 }
