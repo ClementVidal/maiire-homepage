@@ -21,10 +21,10 @@ Chaque outil a sa page : `/tools/<id>` (par ex. `/tools/lc3-mapper`). Elle est g
 
 ## Changelogs
 
-Chaque page outil affiche le changelog donné par le champ `changelog` de `data.js` :
+Le champ `changelog` de `data.js` est lu en direct par le navigateur : la carte de l'accueil en tire la version et les notes de la dernière version, la page outil le changelog complet. Une nouvelle release apparaît donc sur le site sans redéployer :
 
 - **Push Synchronizer** : lu en direct sur https://www.push-synchronizer.com/changelog.json (généré depuis `CHANGELOG.md` du dépôt `push-synchronizer`). Rien à faire : une nouvelle version y apparaît toute seule.
-- **LC3 Mapper** : `changelogs/lc3-mapper.json`, traduction anglaise de `lc3-mapper/CHANGELOG.md` (dépôt `max-for-live-devices`, écrit en français). À mettre à jour à chaque nouvelle version, avec le champ `version` de `data.js`.
+- **LC3 Mapper** : lu en direct sur https://raw.githubusercontent.com/ClementVidal/max-for-live-devices/main/lc3-mapper/CHANGELOG.md (dépôt `max-for-live-devices`, en anglais). Rien à faire : chaque entrée poussée sur `main` y apparaît (GitHub met jusqu'à 5 minutes à rafraîchir ce fichier).
 
 ## Aperçu local
 

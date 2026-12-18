@@ -11,7 +11,9 @@
 
     const top = el("div", "tool__top");
     top.append(tag(t));
-    if (t.version) top.append(el("span", "tool__version", "v" + t.version));
+    const version = el("span", "tool__version", t.version ? "v" + t.version : "");
+    version.hidden = !t.version;
+    top.append(version);
     card.append(top);
 
     const name = el("h3", "tool__name");
@@ -21,6 +23,30 @@
     card.append(name);
 
     card.append(el("p", "tool__tagline", t.tagline));
+
+    // Dernière version, lue en direct dans le changelog : rien à mettre à jour à chaque release
+    if (t.changelog) {
+      const latest = el("a", "tool__latest");
+      latest.href = toolUrl(t) + "#changelog";
+      latest.hidden = true;
+      card.append(latest);
+      window.UI.releases(t.changelog).then((list) => {
+        const r = list[0];
+        version.textContent = "v" + r.version;
+        version.hidden = false;
+        const head = el("span", "tool__latest-head", "New in ");
+        head.append(el("span", "tool__latest-v", "v" + r.version));
+        if (r.date) head.append(el("span", "tool__latest-date", " · " + window.UI.formatDate(r.date)));
+        latest.append(head);
+        if (r.summary) {
+          const p = el("span", "tool__latest-text");
+          p.append(window.UI.inline(r.summary.charAt(0).toUpperCase() + r.summary.slice(1)));
+          latest.append(p);
+        }
+        latest.append(el("span", "tool__latest-more", "Release notes →"));
+        latest.hidden = false;
+      }).catch(() => {});
+    }
     if (t.requires) card.append(el("p", "tool__req", t.requires));
 
     const actions = el("div", "tool__actions");

@@ -273,6 +273,26 @@ img { display: block; max-width: 100%; }
 .tool__name-link:hover { color: var(--accent); }
 .tool__tagline { margin: 0; }
 .tool__desc { margin: 12px 0 0; color: var(--muted); }
+.tool__latest {
+  display: flex; flex-direction: column; gap: 6px;
+  margin-top: 18px; padding: 14px 16px; border-radius: 12px;
+  background: rgba(4, 18, 27, 0.55); border: 1px solid var(--line);
+  color: var(--text); text-decoration: none; transition: border-color .2s;
+}
+.tool__latest[hidden] { display: none; }
+.tool__latest:hover { border-color: rgba(143, 220, 247, 0.45); }
+.tool__latest-head {
+  font: 500 12px/1.3 var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+}
+.tool__latest-v { text-transform: none; }
+.tool__latest-date { color: var(--muted); letter-spacing: 0.1em; }
+.tool__latest-text {
+  font-size: 14px; line-height: 1.5; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.tool__latest-text code { font: 12px var(--mono); }
+.tool__latest-more { font-size: 13px; color: var(--text); }
+.tool__latest:hover .tool__latest-more { color: var(--accent); }
 .tool__req { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
 .tool__req::before { content: "Requires · "; color: var(--text); }
 .tool__note {

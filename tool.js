@@ -84,6 +84,12 @@
     root.append(s);
   }
 
+  // La page est construite ici : suivre l'ancre de l'adresse (ex. /tools/lc3-mapper#changelog)
+  if (location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }
+
   // Installation
   if (t.note) {
     const s = el("section", "section");

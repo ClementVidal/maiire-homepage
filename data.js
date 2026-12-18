@@ -9,11 +9,12 @@
 //   features   liste de points (les essentiels)
 //   details    sections repliables « En savoir plus » [{ title, items: [...] }] (optionnel)
 //   requires   prérequis (texte court)
-//   version    version actuelle, ou null
+//   version    seulement pour un outil sans changelog (sinon la version vient du changelog)
 //   download   URL du fichier ou de la page de release ; null = « Bientôt disponible »
 //   note       remarque d'installation (optionnelle, HTML autorisé)
 //   links      liens secondaires [{ label, url }]
-//   changelog  URL d'un JSON de versions (optionnel), au format de
+//   changelog  URL lue en direct par le navigateur (optionnel) : donne la version, les notes de la
+//              dernière version sur l'accueil et le changelog de la page outil. JSON au format de
 //              https://www.push-synchronizer.com/changelog.json :
 //              [{ version, date, summary, sections: [{ kind?, entries: [...] }] }]
 //              (kind : Added, Changed, Fixed, Removed ; markdown permis : `code`, **gras**, [lien](https://…)),
@@ -93,7 +94,6 @@ window.MAIIRE = {
         },
       ],
       requires: "macOS · Ableton Push 3 in Standalone mode, on the same network",
-      version: "0.4.0",
       download: "https://github.com/ClementVidal/push-synchronizer-release/releases/latest",
       links: [
         { label: "push-synchronizer.com", url: "https://push-synchronizer.com" },
@@ -145,13 +145,12 @@ window.MAIIRE = {
         },
       ],
       requires: "Ableton Live 12.4 · Max 9.1.4 · Novation Launch Control 3 (optional)",
-      version: "2.2",
       download: "https://github.com/ClementVidal/max-for-live-devices/releases/download/lc3-mapper-latest/LC3-Mapper.zip",
       links: [
         { label: "All releases", url: "https://github.com/ClementVidal/max-for-live-devices/releases" },
       ],
-      // Traduction anglaise de lc3-mapper/CHANGELOG.md (dépôt max-for-live-devices).
-      changelog: "/changelogs/lc3-mapper.json",
+      // Lu en direct sur la branche main de max-for-live-devices : toujours à jour.
+      changelog: "https://raw.githubusercontent.com/ClementVidal/max-for-live-devices/main/lc3-mapper/CHANGELOG.md",
     },
   ],
 };
