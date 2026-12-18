@@ -104,12 +104,11 @@
     const img = el("img");
     // hq720 = 1280×720 sans bandes noires (hqdefault était flou et en 4:3)
     const thumb = "https://i.ytimg.com/vi/" + v.id + "/";
+    // Toujours la 1280 px : la 320 px (mqdefault) était floue dès qu'une vignette dépasse 300 px
     img.src = thumb + "hq720.jpg";
-    img.srcset = thumb + "mqdefault.jpg 320w, " + thumb + "hq720.jpg 1280w";
-    img.sizes = "(min-width: 1100px) 300px, (min-width: 560px) 45vw, 90vw";
     img.alt = ""; img.loading = "lazy";
     // Une vidéo sans version HD n'a pas de hq720 : repli sur hqdefault
-    img.addEventListener("error", () => { img.removeAttribute("srcset"); img.src = thumb + "hqdefault.jpg"; }, { once: true });
+    img.addEventListener("error", () => { img.src = thumb + "hqdefault.jpg"; }, { once: true });
     b.append(img, el("span", "video__play"), el("span", "video__title", v.title));
     b.addEventListener("click", () => {
       const f = el("iframe", "video__frame");
