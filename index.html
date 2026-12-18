@@ -29,20 +29,20 @@
       <div class="hero__media">
         <img src="/assets/hero-1600.jpg"
              srcset="/assets/hero-960.jpg 960w, /assets/hero-1600.jpg 1600w, /assets/hero-2560.jpg 2560w"
-             sizes="100vw" alt="" width="2560" height="1440" fetchpriority="high">
-        <!-- Le nom en texte vectoriel, net à toute taille, aux coordonnées de la photo (2560×1440) -->
-        <svg class="hero__mark" viewBox="0 0 2560 1440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <g font-family="Josefin Sans, sans-serif" font-weight="300" font-size="253" text-anchor="middle">
-            <text x="680" y="710" transform="translate(680 0) scale(1.08 1) translate(-680 0)">M</text>
-            <text x="1005.5" y="710">A</text>
-            <text x="1242.5" y="710">I</text>
-            <text x="1425" y="710">I</text>
-            <text x="1653" y="710">R</text>
-            <text x="1927" y="710">E</text>
-          </g>
-          <rect x="662" y="776" width="1236" height="4"/>
-        </svg>
+             sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="" width="2560" height="1440" fetchpriority="high">
       </div>
+      <!-- Le nom en texte vectoriel, net à toute taille (dessiné d'après la bannière YouTube) -->
+      <svg class="hero__mark" viewBox="560 500 1440 300" aria-hidden="true">
+        <g font-family="Josefin Sans, sans-serif" font-weight="300" font-size="253" text-anchor="middle">
+          <text x="680" y="710" transform="translate(680 0) scale(1.08 1) translate(-680 0)">M</text>
+          <text x="1005.5" y="710">A</text>
+          <text x="1242.5" y="710">I</text>
+          <text x="1425" y="710">I</text>
+          <text x="1653" y="710">R</text>
+          <text x="1927" y="710">E</text>
+        </g>
+        <rect x="662" y="776" width="1236" height="4"/>
+      </svg>
       <div class="hero__content">
         <p class="hero__lead">
           I make music on my Push 3 Standalone for the fun and the feelings.
@@ -53,6 +53,9 @@
           <a class="btn btn--ghost" href="#tools">The tools</a>
         </div>
       </div>
+      <a class="hero__scroll" href="#music" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </a>
     </section>
 
     <section id="music" class="section">
