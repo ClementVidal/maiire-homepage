@@ -75,8 +75,17 @@
 
   // Musique : vidéos (la vignette se change en lecteur au clic, rien n'est
   // chargé depuis YouTube avant)
+  // La liste vient en direct de la chaîne (/api/videos, voir api/videos.js) : une vidéo
+  // publiée apparaît toute seule. data.videos ne sert que si YouTube ne répond pas.
   const videosRoot = document.getElementById("videos");
-  (data.videos || []).forEach((v) => {
+  const shown = data.videosShown || 4;
+  fetch("/api/videos", { signal: AbortSignal.timeout(5000) })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((list) => (Array.isArray(list) && list.length ? list : Promise.reject("empty")))
+    .catch(() => data.videos || [])
+    .then((list) => list.slice(0, shown).forEach(addVideo));
+
+  function addVideo(v) {
     const b = el("button", "video");
     b.type = "button";
     b.setAttribute("aria-label", "Play “" + v.title + "”");
@@ -87,6 +96,8 @@
     img.srcset = thumb + "mqdefault.jpg 320w, " + thumb + "hq720.jpg 1280w";
     img.sizes = "(min-width: 1100px) 300px, (min-width: 560px) 45vw, 90vw";
     img.alt = ""; img.loading = "lazy";
+    // Une vidéo sans version HD n'a pas de hq720 : repli sur hqdefault
+    img.addEventListener("error", () => { img.removeAttribute("srcset"); img.src = thumb + "hqdefault.jpg"; }, { once: true });
     b.append(img, el("span", "video__play"), el("span", "video__title", v.title));
     b.addEventListener("click", () => {
       const f = el("iframe", "video__frame");
@@ -99,7 +110,7 @@
       b.replaceWith(wrap);
     });
     videosRoot.append(b);
-  });
+  }
 
   const musicRoot = document.getElementById("music-links");
   const SVG = "http://www.w3.org/2000/svg";

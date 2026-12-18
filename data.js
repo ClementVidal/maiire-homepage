@@ -35,8 +35,10 @@ window.MAIIRE = {
     // { label: "Instagram", icon: "instagram", handle: "@...", url: "https://..." },
   ],
 
-  // Vidéos YouTube affichées dans « Music » (la plus récente en premier).
-  // id = ce qui suit « watch?v= » dans l'adresse de la vidéo.
+  // Vidéos de « Music » : lues en direct sur la chaîne YouTube (api/videos.js), les
+  // `videosShown` plus récentes. La liste ci-dessous ne sert que de secours, si YouTube
+  // ne répond pas : inutile de la tenir à jour.
+  videosShown: 4,
   videos: [
     { id: "uahl5lalGAw", title: "Lichen" },
     { id: "Y07UB3ZcLWk", title: "Frêne" },

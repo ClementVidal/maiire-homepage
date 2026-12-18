@@ -26,6 +26,10 @@ Le champ `changelog` de `data.js` est lu en direct par le navigateur : la carte 
 - **Push Synchronizer** : lu en direct sur https://www.push-synchronizer.com/changelog.json (généré depuis `CHANGELOG.md` du dépôt `push-synchronizer`). Rien à faire : une nouvelle version y apparaît toute seule.
 - **LC3 Mapper** : lu en direct sur https://raw.githubusercontent.com/ClementVidal/max-for-live-devices/main/lc3-mapper/CHANGELOG.md (dépôt `max-for-live-devices`, en anglais). Rien à faire : chaque entrée poussée sur `main` y apparaît (GitHub met jusqu'à 5 minutes à rafraîchir ce fichier).
 
+## Vidéos
+
+La section Music affiche les dernières vidéos de la chaîne YouTube, lues en direct par `api/videos.js` (une fonction Vercel qui lit le flux de la playlist « Videos » de la chaîne, sans les Shorts). Une vidéo publiée apparaît sur le site dans la demi-heure, sans rien changer ici. `videosShown` dans `data.js` règle le nombre de vignettes ; `videos` n'est qu'une liste de secours si YouTube ne répond pas.
+
 ## Aperçu local
 
 ```bash
