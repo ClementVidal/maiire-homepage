@@ -7,8 +7,8 @@
 //   tagline    une phrase
 //   description paragraphe(s)
 //   features   liste de points (les essentiels)
-//   details    sections repliables « En savoir plus » [{ title, items: [...] }] (optionnel)
-//   requires   prérequis (texte court)
+//   details    blocs « How it works » [{ title, items: [...] }] ou [{ title, text }]
+//   requirements prérequis [{ text }], courts (ceux marqués optional ne sont pas affichés)
 //   version    seulement pour un outil sans changelog (sinon la version vient du changelog)
 //   download   URL du fichier ou de la page de release ; null = « Bientôt disponible »
 //   note       remarque d'installation (optionnelle, HTML autorisé)
