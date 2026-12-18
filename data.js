@@ -24,7 +24,7 @@
 window.MAIIRE = {
   contactEmail: "", // ex. "contact@maiire.com" ; vide = bouton masqué
 
-  // Liens vers les plateformes (affichés sous les vidéos).
+  // Liens vers les plateformes (icônes sous les boutons du hero).
   // icon = clé de icons.js ; handle = texte sous le nom.
   music: [
     { label: "YouTube", icon: "youtube", handle: "@Maiire-Music", url: "https://www.youtube.com/@Maiire-Music" },
