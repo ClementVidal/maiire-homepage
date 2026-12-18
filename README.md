@@ -22,7 +22,7 @@ Chaque outil a sa page : `/tools/<id>` (par ex. `/tools/lc3-mapper`). Elle est g
 
 ## Devices Max for Live
 
-Le navigateur lit le `README.md` de chaque device sur `main` (https://raw.githubusercontent.com/ClementVidal/max-for-live-devices/main/<dossier>/README.md) et en tire la carte et la page : `# Nom`, `## Summary` (sous-titre), `## Description`, `## Details` (les `###` deviennent « How it works »), `## Requirements` (étiquettes ; `Optional:` en grisé) et `## Links` (`Download` = bouton principal, `Changelog` = changelog de la page, les autres en liens). Ces sections sont fixes et vérifiées par la CI du dépôt ; la lecture est la même que `.github/scripts/device_readme.py` (portée dans `ui.js`, `parseDeviceReadme`). Une modification du README poussée sur `main` apparaît sur le site sans redéployer.
+Le navigateur lit le `README.md` de chaque device sur `main` (https://raw.githubusercontent.com/ClementVidal/max-for-live-devices/main/<dossier>/README.md) et en tire la carte et la page : `# Nom`, `## Summary` (sous-titre), `## Description`, `## Details` (les `###` deviennent « How it works »), `## Requirements` (étiquettes ; les `Optional:` ne sont pas affichés) et `## Links` (`Download` = bouton principal, `Manual` = lien à côté, `Changelog` = changelog de la page ; les autres ne sont pas affichés). Ces sections sont fixes et vérifiées par la CI du dépôt ; la lecture est la même que `.github/scripts/device_readme.py` (portée dans `ui.js`, `parseDeviceReadme`). Une modification du README poussée sur `main` apparaît sur le site sans redéployer.
 
 ## Changelogs
 

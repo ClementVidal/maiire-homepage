@@ -171,10 +171,8 @@ window.UI = (function () {
       download: download ? abs(download.url) : null,
       // Le changelog est lu par le site : son adresse brute, pas la page GitHub
       changelog: changelog ? (/^https?:/.test(changelog.url) ? changelog.url : M4L_RAW + folder + "/" + changelog.url) : null,
-      links: links
-        .filter((l) => !isLabel(l, "download") && !isLabel(l, "changelog"))
-        .map((l) => ({ label: l.label, url: abs(l.url) }))
-        .concat([{ label: "All releases", url: "https://github.com/" + M4L_REPO + "/releases?q=" + encodeURIComponent(folder) }]),
+      // À côté de Download : seulement le manuel (le dépôt est public, il s'ouvre sans compte GitHub)
+      links: links.filter((l) => isLabel(l, "manual")).map((l) => ({ label: "Manual", url: abs(l.url) })),
     };
   };
 
@@ -200,17 +198,15 @@ window.UI = (function () {
     Array.isArray(t.requirements) ? t.requirements
       : t.requires ? t.requires.split(" · ").map((x) => ({ text: x, optional: false })) : [];
 
+  // Seulement ce qui est nécessaire : les prérequis « Optional: » du README ne sont pas affichés
   const requirementTags = (t) => {
-    const reqs = requirements(t);
+    const reqs = requirements(t).filter((r) => !r.optional);
     if (!reqs.length) return null;
     const ul = el("ul", "reqs");
     ul.setAttribute("aria-label", "Requirements");
     reqs.forEach((r) => {
-      const li = el("li", "req" + (r.optional ? " req--optional" : ""));
-      if (r.optional) li.append(el("span", "req__opt", "Optional"));
-      const txt = el("span", "req__text");
-      txt.append(inline(r.text));
-      li.append(txt);
+      const li = el("li", "req");
+      li.append(inline(r.text));
       ul.append(li);
     });
     return ul;

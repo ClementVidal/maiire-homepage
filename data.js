@@ -103,12 +103,11 @@ window.MAIIRE = {
       ],
       requirements: [
         { text: "macOS" },
-        { text: "Ableton Push 3 in Standalone mode, on the same network" },
+        { text: "Push 3 Standalone" },
       ],
       download: "https://github.com/ClementVidal/push-synchronizer-release/releases/latest",
       links: [
         { label: "push-synchronizer.com", url: "https://push-synchronizer.com" },
-        { label: "All releases", url: "https://github.com/ClementVidal/push-synchronizer-release/releases" },
       ],
       // Lu en direct sur le site de Push Synchronizer : toujours à jour.
       changelog: "https://www.push-synchronizer.com/changelog.json",
